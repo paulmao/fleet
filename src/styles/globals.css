@@ -1,0 +1,181 @@
+/* Fleet design tokens — single source of truth.
+   Update these values to restyle the whole app. */
+:root {
+  /* Brand */
+  --brand-blue: #185fa5;
+  --brand-blue-dark: #0c447c;
+  --brand-blue-light: #e6f1fb;
+  --brand-green: #1d9e75;
+  --brand-green-dark: #0f6e56;
+  --brand-green-light: #e1f5ee;
+
+  /* Semantic state — text / bg / border */
+  --state-success-text: #0f6e56;
+  --state-success-bg: #e1f5ee;
+  --state-success-border: #1d9e75;
+
+  --state-warning-text: #854f0b;
+  --state-warning-bg: #faeeda;
+  --state-warning-border: #ba7517;
+
+  --state-error-text: #a32d2d;
+  --state-error-bg: #fcebeb;
+  --state-error-border: #e24b4a;
+
+  --state-info-text: #0c447c;
+  --state-info-bg: #e6f1fb;
+  --state-info-border: #378add;
+
+  --state-neutral-text: #444441;
+  --state-neutral-bg: #f1efe8;
+  --state-neutral-border: #888780;
+
+  /* Modality — icon&border / bg / text */
+  --mode-air: #185fa5;
+  --mode-air-bg: #e6f1fb;
+  --mode-air-text: #0c447c;
+
+  --mode-sea: #1d9e75;
+  --mode-sea-bg: #e1f5ee;
+  --mode-sea-text: #0f6e56;
+
+  --mode-courier: #534ab7;
+  --mode-courier-bg: #eeedfe;
+  --mode-courier-text: #3c3489;
+
+  --mode-ground: #d85a30;
+  --mode-ground-bg: #faece7;
+  --mode-ground-text: #993c1d;
+
+  /* Ink & grays */
+  --text-primary: #1f2421;
+  --text-secondary: #5f5e5a;
+  --text-disabled: #b4b2a9;
+  --fleet-border: #e2e5e9;
+  --app-bg: #f7f9fb;
+  --card-bg: #ffffff;
+
+  /* Radius */
+  --radius-component: 8px;
+  --radius-card: 12px;
+
+  /* Type */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Expose tokens to Tailwind utilities (bg-*, text-*, border-*). */
+@theme inline {
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-dark: var(--brand-blue-dark);
+  --color-brand-blue-light: var(--brand-blue-light);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-dark: var(--brand-green-dark);
+  --color-brand-green-light: var(--brand-green-light);
+
+  --color-state-success-text: var(--state-success-text);
+  --color-state-success-bg: var(--state-success-bg);
+  --color-state-success-border: var(--state-success-border);
+  --color-state-warning-text: var(--state-warning-text);
+  --color-state-warning-bg: var(--state-warning-bg);
+  --color-state-warning-border: var(--state-warning-border);
+  --color-state-error-text: var(--state-error-text);
+  --color-state-error-bg: var(--state-error-bg);
+  --color-state-error-border: var(--state-error-border);
+  --color-state-info-text: var(--state-info-text);
+  --color-state-info-bg: var(--state-info-bg);
+  --color-state-info-border: var(--state-info-border);
+  --color-state-neutral-text: var(--state-neutral-text);
+  --color-state-neutral-bg: var(--state-neutral-bg);
+  --color-state-neutral-border: var(--state-neutral-border);
+
+  --color-mode-air: var(--mode-air);
+  --color-mode-air-bg: var(--mode-air-bg);
+  --color-mode-air-text: var(--mode-air-text);
+  --color-mode-sea: var(--mode-sea);
+  --color-mode-sea-bg: var(--mode-sea-bg);
+  --color-mode-sea-text: var(--mode-sea-text);
+  --color-mode-courier: var(--mode-courier);
+  --color-mode-courier-bg: var(--mode-courier-bg);
+  --color-mode-courier-text: var(--mode-courier-text);
+  --color-mode-ground: var(--mode-ground);
+  --color-mode-ground-bg: var(--mode-ground-bg);
+  --color-mode-ground-text: var(--mode-ground-text);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-disabled: var(--text-disabled);
+  --color-fleet-border: var(--fleet-border);
+  --color-app-bg: var(--app-bg);
+  --color-card-bg: var(--card-bg);
+
+  --radius-component: var(--radius-component);
+  --radius-card: var(--radius-card);
+
+  --font-sans: var(--font-sans);
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+/* Visible keyboard focus everywhere — inputs, selects, buttons, chips, links.
+   :focus-visible only fires for keyboard navigation, so mouse clicks stay
+   clean. !important guarantees it wins over any component's `outline-none`
+   utility class, which otherwise removes focus indication with nothing to
+   replace it. */
+:focus-visible {
+  outline: 2px solid var(--brand-blue) !important;
+  outline-offset: 2px !important;
+}
+
+body {
+  background: var(--app-bg);
+  color: var(--text-primary);
+}
+
+/* Fleet-styled Leaflet popup/tooltip overrides (expanded map) — replace
+   Leaflet's default heavy shadow + generic box with the app's thin-border,
+   soft-radius look. */
+.fleet-popup .leaflet-popup-content-wrapper {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--fleet-border);
+  box-shadow: 0 4px 16px rgba(31, 36, 33, 0.14);
+  padding: 0;
+}
+.fleet-popup .leaflet-popup-content {
+  margin: 0;
+  width: auto !important;
+}
+.fleet-popup .leaflet-popup-tip {
+  border: 1px solid var(--fleet-border);
+  box-shadow: none;
+}
+.fleet-tooltip.leaflet-tooltip {
+  background: var(--card-bg);
+  border: 1px solid var(--fleet-border);
+  border-radius: var(--radius-component);
+  box-shadow: 0 2px 6px rgba(31, 36, 33, 0.12);
+  padding: 6px 9px;
+  color: var(--text-primary);
+}
+.fleet-tooltip.leaflet-tooltip:before {
+  border-top-color: var(--fleet-border);
+}
+
+/* Used by the Reportes module's "Exportar PDF" button (window.print()) to
+   print only the active preview table instead of the whole page. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #report-print-area,
+  #report-print-area * {
+    visibility: visible;
+  }
+  #report-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
